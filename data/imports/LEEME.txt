@@ -1,0 +1,7 @@
+Carpeta opcional para respaldo de datos.
+
+Si en el futuro deseas cargar resultados generados desde Colab, copia aquí un archivo JSON o CSV con ofertas laborales.
+El sistema leerá esos archivos antes de consultar los portales externos.
+
+Campos recomendados:
+titulo, empresa, ubicacion, carrera_id, carrera_nombre, fuente, url, fecha_publicacion, modalidad, resumen

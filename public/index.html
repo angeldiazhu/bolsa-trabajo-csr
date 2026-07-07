@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bolsa de Trabajo | IESTP Carlos Salazar Romero</title>
+  <meta name="description" content="Bolsa de Trabajo institucional por especialidad para estudiantes y egresados del IESTP Carlos Salazar Romero." />
+
+  <!-- Fuente moderna y legible. Puedes cambiarla por otra fuente institucional. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    ENCABEZADO INSTITUCIONAL
+    Mezcla el estilo del portal del IESTP Carlos Salazar Romero:
+    - franja superior azul con datos de contacto
+    - bloque blanco con logo institucional y menú simple
+  -->
+  <header class="site-header" id="inicio">
+    <div class="contact-bar">
+      <div class="container contact-content">
+        <div class="contact-left">
+          <span>☎ (+51) 930-135327</span>
+          <span>✉ imagen@istpcsr.edu.pe</span>
+          <span>📍 Av. Pacífico S/N Nuevo Chimbote - Santa - Áncash</span>
+        </div>
+        <div class="contact-right">
+          <span class="social-dot">f</span>
+          <span class="social-dot">◎</span>
+          <span class="social-dot">☏</span>
+          <a class="campus-button" href="https://academico.iescarlossalazarromero.edu.pe" target="_blank" rel="noopener noreferrer">Campus virtual</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header">
+      <div class="container nav-content">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <img src="assets/logo-csr.jpg" alt="Escudo del IESTP Carlos Salazar Romero" />
+          <div>
+            <strong>IESTP</strong>
+            <span>Carlos Salazar Romero</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#oportunidades">Oportunidades</a>
+          <button id="refreshButton" class="refresh-button" type="button">Actualizar</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      HERO
+      Esta sección resume la finalidad de la plataforma.
+      No se muestra información técnica ni frecuencia de actualización.
+    -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Bolsa de Trabajo · Estudiantes y Egresados</p>
+          <h1>Oportunidades laborales recientes por especialidad.</h1>
+          <p>
+            Selecciona una carrera y visualiza únicamente las ofertas laborales relacionadas con ese programa de estudios, publicadas desde el primer día del mes en curso.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#especialidades">Elegir especialidad</a>
+            <a class="secondary-link" href="#oportunidades">Ver oportunidades</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="assets/logo-csr.jpg" alt="Escudo institucional" />
+          <div>
+            <strong>IESTP Carlos Salazar Romero</strong>
+            <span>Nuevo Chimbote · Áncash</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      INDICADORES
+      Se muestra lo útil para el alumno o egresado:
+      cantidad, actualización, periodo de búsqueda y estado.
+    -->
+    <section class="container stats-grid" aria-live="polite">
+      <article class="stat-card">
+        <span>Oportunidades visibles</span>
+        <strong id="totalJobs">0</strong>
+        <small>Según la especialidad seleccionada</small>
+      </article>
+      <article class="stat-card">
+        <span>Última actualización</span>
+        <strong id="lastUpdated">--</strong>
+        <small>Última consulta del sistema</small>
+      </article>
+      <article class="stat-card">
+        <span>Periodo de búsqueda</span>
+        <strong id="periodStart">--</strong>
+        <small>Desde el primer día del mes en curso</small>
+      </article>
+      <article class="stat-card status-card">
+        <span>Estado</span>
+        <strong id="systemStatus">Iniciando</strong>
+        <small>Disponibilidad del portal</small>
+      </article>
+    </section>
+
+    <!--
+      ESPECIALIDADES
+      Cada tarjeta es un botón. Al hacer clic, app.js solicita empleos
+      solo para esa carrera mediante /api/jobs?career=ID_DE_LA_CARRERA.
+    -->
+    <section class="container panel" id="especialidades">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Selecciona una especialidad</p>
+          <h2>Carreras del IESTP Carlos Salazar Romero</h2>
+        </div>
+        <p>Cada tarjeta abre una vista con empleos exclusivamente relacionados con esa área.</p>
+      </div>
+      <div id="careerCards" class="career-grid"></div>
+    </section>
+
+    <!--
+      OPORTUNIDADES
+      Las tarjetas de empleo se dibujan desde JavaScript.
+      No hay buscador porque el criterio principal es la especialidad.
+    -->
+    <section class="container panel jobs-panel" id="oportunidades">
+      <div class="section-head compact">
+        <div>
+          <p class="eyebrow">Oportunidades laborales</p>
+          <h2 id="selectedCareerTitle">Todas las carreras</h2>
+          <p id="selectedCareerDescription" class="career-description">Vista general de oportunidades laborales.</p>
+        </div>
+        <span id="selectedCareerCount" class="count-pill">0 avisos</span>
+      </div>
+
+      <div id="alertBox" class="alert hidden"></div>
+      <div id="jobList" class="job-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div>🔎</div>
+        <h3>No se encontraron oportunidades para esta especialidad.</h3>
+        <p>El sistema volverá a consultar los portales laborales automáticamente. También puedes presionar “Actualizar”.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>IESTP Carlos Salazar Romero · Bolsa de Trabajo institucional</p>
+      <p>Av. Pacífico S/N · Nuevo Chimbote · Santa · Áncash</p>
+    </div>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
